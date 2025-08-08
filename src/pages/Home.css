@@ -9,7 +9,8 @@
   align-items: center;          /* Center content vertically */
   position: relative;           /* For positioning floating elements */
   overflow: hidden;             /* Hide overflow from floating cards */
-  padding: var(--spacing-xxl) 0; /* Vertical padding */
+  padding: var(--spacing-xxl) 0;
+  justify-content: center;/* Vertical padding */
 }
 
 /* Hero container */
@@ -23,13 +24,16 @@
   grid-template-columns: 1fr 1fr; /* Two equal columns */
   gap: var(--spacing-xl);      /* Space between columns */
   align-items: center;          /* Center items vertically */
-  position: relative;           /* For positioning floating cards */
+  position: relative; 
+  justify-content: center;
+         /* For positioning floating cards */
 }
 
 /* Hero content - left side */
 .hero-content {
   z-index: 2;                  /* Above floating cards */
-  position: relative;           /* For proper stacking */
+  position: relative; 
+  justify-content: center;/* For proper stacking */
 }
 
 /* Hero title */
@@ -502,4 +506,5 @@
   .cta-title {
     font-size: 1.8rem;         /* Smaller title */
   }
+
 } 
