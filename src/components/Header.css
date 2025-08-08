@@ -1,0 +1,410 @@
+/* ===== HEADER COMPONENT STYLES ===== */
+/* These styles create the navigation bar that appears at the top of every page */
+
+/* Main header container */
+.header {
+  position: fixed;              /* Stays at top of screen when scrolling */
+  top: 0;                      /* Position at very top */
+  left: 0;                     /* Position at very left */
+  right: 0;                    /* Extend to very right */
+  background: rgba(255, 255, 255, 0.98); /* More opaque white background */
+  backdrop-filter: blur(15px);  /* Enhanced blur effect */
+  z-index: 1000;               /* Ensures header appears above other content */
+  transition: all 0.3s ease;   /* Smooth transitions for all changes */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08); /* Subtle bottom border */
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08); /* Subtle shadow */
+}
+
+/* Header when user has scrolled down */
+.header.scrolled {
+  background: rgba(255, 255, 255, 0.99); /* More opaque when scrolled */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12); /* Enhanced shadow when scrolled */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1); /* Slightly more visible border */
+}
+
+/* Container for header content */
+.header-container {
+  max-width: 100%;             /* Full width to allow logo to touch edge */
+  margin: 0;                   /* Remove auto margins */
+  padding: 0;                  /* Remove padding */
+  display: flex;               /* Use flexbox for layout */
+  align-items: center;         /* Center items vertically */
+  justify-content: flex-start; /* Align items to the start (left) */
+  height: 60px;               /* Slightly smaller height for better fit */
+}
+
+/* Logo section - positioned completely to the left */
+.logo {
+  display: flex;               /* Use flexbox for logo layout */
+  align-items: center;         /* Center logo and text vertically */
+  gap: var(--spacing-sm);     /* Space between logo image and text */
+  text-decoration: none;       /* Remove underline from link */
+  color: var(--primary-color); /* Brand color for logo text */
+  font-weight: 700;           /* Bold font weight */
+  font-size: 1.4rem;         /* Slightly smaller font size */
+  transition: all var(--transition-normal); /* Smooth transitions */
+  flex-shrink: 0;             /* Prevent logo from shrinking */
+  margin-right: auto;         /* Push logo to the left and navigation to the right */
+  padding-left: 0;            /* No padding to position completely to the left */
+  margin-left: 0;             /* No margin to position completely to the left */
+}
+
+/* Logo hover effect */
+.logo:hover {
+  color: var(--secondary-color); /* Change color on hover */
+  transform: scale(1.02);      /* Slight scale effect */
+}
+
+/* Logo image */
+.logo img {
+  height: 150px;               /* Slightly smaller height for better fit */
+  width: auto;                /* Maintain aspect ratio */
+}
+
+/* Desktop navigation menu */
+.nav-desktop {
+  display: flex;               /* Use flexbox for menu items */
+  gap: 5px;     /* Space between menu items */
+  align-items: center;         /* Center items vertically */
+  margin-left: auto;          /* Push navigation to the right */
+  padding-right: 5px; /* Add padding to the right side */
+}
+
+/* Desktop navigation links */
+.nav-desktop a {
+  text-decoration: none;       /* Remove underline */
+  color: var(--dark-gray);    /* Text color */
+  font-weight: 500;           /* Medium font weight */
+  padding: var(--spacing-sm) var(--spacing-md); /* Internal spacing */
+  border-radius: var(--border-radius-md); /* Rounded corners */
+  transition: all var(--transition-normal); /* Smooth transitions */
+  position: relative;         /* For hover effects */
+  font-size: 0.75rem;        /* Slightly smaller font size */
+  letter-spacing: 0.3px;     /* Letter spacing for better readability */
+}
+
+/* Desktop navigation link hover effects */
+.nav-desktop a:hover {
+  color: var(--primary-color); /* Change color on hover */
+  background-color: rgba(0, 90, 115, 0.08); /* Light background on hover */
+  transform: translateY(-1px); /* Slight lift effect */
+}
+
+/* Active navigation link (current page) */
+.nav-desktop a.active {
+  color: var(--primary-color); /* Brand color for active link */
+  background-color: rgba(0, 90, 115, 0.12); /* Light background for active link */
+  font-weight: 600;           /* Semi-bold for active link */
+}
+
+/* Highlighted navigation link (Enquire now) */
+.nav-desktop a.highlighted {
+  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color), var(--accent-color));/* Multi-color gradient */
+  color: black;  
+  margin-left: 70px;      /* White text */
+  /*font-weight: 700;*/           /* Bold font weight */
+  /*padding: var(--spacing-sm) var(--spacing-xl);*/ /* More padding */
+  /*border-radius: 25px;*/        /* More rounded corners for pill shape */
+  /*box-shadow: 0 6px 20px rgba(0, 90, 115, 0.4), 0 2px 8px rgba(0, 167, 181, 0.3);*/ /* Enhanced shadow with color */
+  /*position: relative; */        /* For pseudo-element */
+  /*overflow: hidden; */         /* Hide overflow for pseudo-element */
+  /*border: 2px solid transparent;*/ /* Transparent border for hover effect */
+  /*transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); *//* Smooth transition */
+  /*text-transform: uppercase;*/  /* Uppercase text */
+  /*letter-spacing: 1px; */       /* Letter spacing */
+  /*font-size: 0.8rem;*/         /* Slightly smaller font */
+}
+
+/* Highlighted link hover effect */
+/*.nav-desktop a.highlighted:hover {
+  /*transform: translateY(-3px) scale(1.05); /* Lift and scale effect */
+  /*box-shadow: 0 12px 30px rgba(0, 90, 115, 0.5), 0 4px 15px rgba(0, 167, 181, 0.4); /* Enhanced shadow on hover */
+  /*color: var(--white);        /* Keep white text on hover */
+  /*background: linear-gradient(135deg, var(--secondary-color), var(--primary-color), var(--accent-color)); /* Reverse gradient */
+  /*border-color: rgba(255, 255, 255, 0.3); /* White border on hover */
+/*}
+
+/* Highlighted link active state */
+/*.nav-desktop a.highlighted.active {
+  /*background: linear-gradient(135deg, var(--accent-color), var(--primary-color), var(--secondary-color)); /* Different gradient for active */
+  /*box-shadow: 0 8px 25px rgba(0, 90, 115, 0.6), 0 3px 12px rgba(0, 167, 181, 0.5); /* Enhanced shadow for active */
+  /*transform: translateY(-1px); /* Slight lift */
+/*}*/
+
+/* Highlighted link before pseudo-element for shine effect */
+/*.nav-desktop a.highlighted::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}*/
+
+/* Shine effect on hover */
+/*.nav-desktop a.highlighted:hover::before {
+  left: 100%;
+}*/
+
+/* Highlighted link after pseudo-element for glow effect */
+/*.nav-desktop a.highlighted::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+  border-radius: 27px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}*/
+
+/* Glow effect on hover */
+/*.nav-desktop a.highlighted:hover::after {
+  opacity: 0.7;
+}*/
+
+/* Contact information section */
+
+
+/* Individual contact item */
+
+
+/* Mobile menu button - hidden on desktop */
+.mobile-menu-btn {
+  display: none;               /* Hidden by default (desktop) */
+  background: none;            /* No background */
+  border: none;               /* No border */
+  font-size: 1.3rem;         /* Icon size */
+  color: var(--primary-color); /* Brand color */
+  cursor: pointer;            /* Show pointer cursor */
+  padding: var(--spacing-sm); /* Internal spacing */
+  border-radius: var(--border-radius-md); /* Rounded corners */
+  transition: all var(--transition-normal); /* Smooth transitions */
+}
+
+/* Mobile menu button hover effect */
+.mobile-menu-btn:hover {
+  background-color: rgba(0, 90, 115, 0.08); /* Light background on hover */
+  transform: scale(1.05);     /* Slight scale effect */
+}
+
+/* Mobile navigation menu */
+.mobile-menu {
+  position: fixed;             /* Fixed position */
+  top: 70px;                  /* Position below header */
+  left: 0;                    /* Start from left edge */
+  right: 0;                   /* Extend to right edge */
+  background: var(--white);    /* White background */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15); /* Enhanced shadow for depth */
+  padding: var(--spacing-lg); /* Internal spacing */
+  display: flex;              /* Use flexbox for layout */
+  flex-direction: column;     /* Stack items vertically */
+  gap: var(--spacing-md);    /* Space between items */
+  z-index: 999;              /* Below header but above other content */
+  border-top: 1px solid rgba(0, 0, 0, 0.08); /* Top border */
+}
+
+/* Mobile navigation links */
+.mobile-menu a {
+  text-decoration: none;       /* Remove underline */
+  color: var(--dark-gray);    /* Text color */
+  font-weight: 500;           /* Medium font weight */
+  padding: var(--spacing-sm) var(--spacing-md); /* Internal spacing */
+  border-radius: var(--border-radius-md); /* Rounded corners */
+  transition: all var(--transition-normal); /* Smooth transitions */
+  display: block;             /* Full width */
+  font-size: 1rem;           /* Font size */
+  letter-spacing: 0.3px;     /* Letter spacing */
+}
+
+/* Mobile navigation link hover effects */
+.mobile-menu a:hover {
+  color: var(--primary-color); /* Change color on hover */
+  background-color: rgba(0, 90, 115, 0.08); /* Light background on hover */
+  transform: translateX(5px); /* Slight slide effect */
+}
+
+/* Active mobile navigation link */
+.mobile-menu a.active {
+  color: var(--primary-color); /* Brand color for active link */
+  background-color: rgba(0, 90, 115, 0.12); /* Light background for active link */
+  font-weight: 600;           /* Semi-bold for active link */
+}
+
+/* Highlighted mobile navigation link */
+.mobile-menu a.highlighted {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color)); /* Multi-color gradient */
+  color: var(--white);        /* White text */
+  font-weight: 700;           /* Bold font weight */
+  text-align: center;         /* Center text */
+  margin: var(--spacing-sm) 0; /* Vertical margin */
+  padding: var(--spacing-md) var(--spacing-lg); /* More padding */
+  border-radius: 25px;        /* Pill shape */
+  box-shadow: 0 6px 20px rgba(0, 90, 115, 0.4), 0 2px 8px rgba(0, 167, 181, 0.3); /* Enhanced shadow */
+  position: relative;         /* For pseudo-element */
+  overflow: hidden;           /* Hide overflow for pseudo-element */
+  border: 2px solid transparent; /* Transparent border */
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Smooth transition */
+  text-transform: uppercase;  /* Uppercase text */
+  letter-spacing: 1px;        /* Letter spacing */
+  font-size: 0.9rem;         /* Font size */
+}
+
+/* Mobile highlighted link hover effect */
+.mobile-menu a.highlighted:hover {
+  transform: translateY(-2px) scale(1.02); /* Lift and scale effect */
+  box-shadow: 0 8px 25px rgba(0, 90, 115, 0.5), 0 3px 12px rgba(0, 167, 181, 0.4); /* Enhanced shadow */
+  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color), var(--accent-color)); /* Reverse gradient */
+  border-color: rgba(255, 255, 255, 0.3); /* White border on hover */
+}
+
+/* Mobile highlighted link before pseudo-element for shine effect */
+.mobile-menu a.highlighted::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+/* Mobile shine effect on hover */
+.mobile-menu a.highlighted:hover::before {
+  left: 100%;
+}
+
+/* Highlighted mobile navigation link after pseudo-element for glow effect */
+.mobile-menu a.highlighted::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+  border-radius: 27px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Glow effect on hover */
+.mobile-menu a.highlighted:hover::after {
+  opacity: 0.7;
+}
+
+/* Mobile contact information */
+.mobile-contact {
+  border-top: 1px solid rgba(0, 0, 0, 0.08); /* Top border separator */
+  padding-top: var(--spacing-md); /* Top padding */
+  margin-top: var(--spacing-md); /* Top margin */
+  display: flex;              /* Use flexbox for layout */
+  flex-direction: column;     /* Stack items vertically */
+  gap: var(--spacing-sm);    /* Space between items */
+}
+
+/* Mobile contact item */
+.mobile-contact .contact-item {
+  display: flex;              /* Use flexbox for icon and text */
+  align-items: center;        /* Center icon and text vertically */
+  gap: var(--spacing-xs);    /* Space between icon and text */
+  color: var(--gray);        /* Text color */
+  font-size: 0.9rem;        /* Font size */
+  padding: var(--spacing-sm) 0; /* Vertical padding */
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+/* Media queries for different screen sizes */
+
+/* For tablets and smaller desktops */
+@media (max-width: 1024px) {
+  .header-container {
+    height: 65px;             /* Slightly smaller height */
+  }
+  
+  .nav-desktop {
+    gap: var(--spacing-sm);   /* Less space between menu items */
+  }
+  
+  .nav-desktop a {
+    font-size: 0.9rem;       /* Smaller font size */
+    padding: var(--spacing-xs) var(--spacing-sm); /* Less padding */
+  }
+  
+  .nav-desktop a.highlighted {
+    padding: var(--spacing-xs) var(--spacing-md); /* Less padding for highlighted */
+  }
+  
+  .contact-info {
+    gap: var(--spacing-sm);   /* Less space between contact items */
+  }
+  
+  .contact-item {
+    font-size: 0.8rem;       /* Smaller font size */
+  }
+  
+  .mobile-menu {
+    top: 65px;               /* Position below smaller header */
+  }
+}
+
+/* For mobile devices */
+@media (max-width: 768px) {
+  .header-container {
+    height: 60px;             /* Even smaller height on mobile */
+  }
+  
+  .logo {
+    font-size: 1.2rem;       /* Smaller logo text */
+  }
+  
+  .logo img {
+    height: 250px;            /* Smaller logo image */
+  }
+  
+  /* Hide desktop navigation and contact info on mobile */
+  .nav-desktop,
+  .contact-info {
+    display: none;
+  }
+  
+  /* Show mobile menu button on mobile */
+  .mobile-menu-btn {
+    display: block;
+  }
+  
+  .mobile-menu {
+    top: 60px;               /* Position below smaller header */
+  }
+}
+
+/* For very small mobile devices */
+@media (max-width: 480px) {
+  .header-container {
+    padding: 0;               /* Remove padding to allow logo to touch edge */
+  }
+  
+  .logo {
+    font-size: 1rem;         /* Even smaller logo text */
+    padding-left: var(--spacing-sm); /* Add padding only to logo */
+  }
+  
+  .logo img {
+    height: 250px;           /* Even smaller logo image */
+  }
+  
+  .mobile-menu {
+    padding: var(--spacing-md); /* Less padding */
+  }
+  
+  .mobile-menu a {
+    font-size: 0.95rem;      /* Smaller font size */
+  }
+} 
